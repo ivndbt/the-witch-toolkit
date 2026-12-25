@@ -40,7 +40,7 @@ const SUITS = { // order: 22-35 wands, 36-49 cups, 50-63 swords, 64-77 pentacles
 
 /* ---------- State ---------- */
 const $ = id => document.getElementById(id);
-const S = { lang:'en', deck:'minimal', n:3, spread:'3', num:'roman', ord:'rw', allowRev:true, shift:0, phase:'setup', order:[], picked:[], sel:null, flip:false, rng:Math.random };
+const S = { lang:'en', deck:'riderwaite', n:3, spread:'3', num:'roman', ord:'rw', allowRev:true, shift:0, phase:'setup', order:[], picked:[], sel:null, flip:false, rng:Math.random };
 /* Use the language saved in localStorage if avaiable */
 const LANG_KEY = 'witchtoolkit:lang';
 try {
@@ -86,8 +86,8 @@ function applyLang(){
   if (S.phase === 'pick' || S.phase === 'reveal') updateMsg();
 }
 function setDeckVars(){
-  document.body.style.setProperty('--back', `url(decks/${S.deck}/back.png)`);
-  new Image().src = `decks/${S.deck}/back.png`; // preload the card back
+  document.body.style.setProperty('--back', `url(decks/${S.deck}/back.webp)`);
+  new Image().src = `decks/${S.deck}/back.webp`; // preload the card back
 }
 function go(phase){
   S.phase = phase;
@@ -337,7 +337,7 @@ $('bYes').onclick = () => {
   S.picked.push({ id, rev });
   slot.classList.add('full'); slot.dataset.rev = rev ? '1' : '0'; rotFace(slot);
   updateMsg();
-  if (S.picked.length === S.n) setTimeout(() => { S.picked.forEach(q => { new Image().src = `decks/${S.deck}/${pad2(q.id)}.png`; }); go('reveal'); layoutSlots(true); updateMsg(); }, 400);
+  if (S.picked.length === S.n) setTimeout(() => { S.picked.forEach(q => { new Image().src = `decks/${S.deck}/${pad2(q.id)}.webp`; }); go('reveal'); layoutSlots(true); updateMsg(); }, 400);
 };
 
 /* ---------- Reveal: tap a card to turn it over (tap again to cover it); keep a finger/mouse on it to read its name ---------- */
@@ -349,7 +349,7 @@ function turn(s){ // CSS does the real 180deg flip around the card's vertical ax
   const p = S.picked[[...slotsEl.children].indexOf(s)], up = !s.classList.contains('up'), name = s.querySelector('.name');
   name.textContent = '';
   if (up){
-    s.style.setProperty('--img', `url(decks/${S.deck}/${pad2(p.id)}.png)`);
+    s.style.setProperty('--img', `url(decks/${S.deck}/${pad2(p.id)}.webp)`);
     name.textContent = cardName(p.id);
     if (p.rev){ const r = document.createElement('span'); r.className = 'rev'; r.textContent = t('rev'); name.appendChild(r); } // always on its own line
   }
