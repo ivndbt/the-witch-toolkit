@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--HTML meta tags-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="title" content="The Witch Toolkit">
+  <meta name="description" content="Pocket tools for modern witches.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ivndbt.github.io/the-witch-toolkit/">
+  <meta name="theme-color" content="#230855"> <!--browser interface color-->
+  <!--Facebook meta tags (opengraph)-->
+  <meta property="og:title" content="The Witch Toolkit">
+  <meta property="og:description" content="Pocket tools for modern witches.">
+  <meta property="og:image" content="https://ivndbt.github.io/the-witch-toolkit/assets/og-image.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ivndbt.github.io/the-witch-toolkit/">
+  <!--Twitter meta tags-->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@ivndbt">
+  <!--Microdata-->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "The Witch Toolkit",
+      "description": "Pocket tools for modern witches.",
+      "url": "https://ivndbt.github.io/the-witch-toolkit/",
+      "image": "https://ivndbt.github.io/the-witch-toolkit/assets/og-image.png"
+    }
+  </script>
+  <!--Stylesheet-->
+  <link rel="preload" href="assets/PirataOne.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css?v=0.1">
+  <!--Favicon-->
+  <link rel="icon" sizes="32x32" href="assets/favicon.ico">
+  <!--App-->
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="The Witch Toolkit">
+  <link rel="manifest" href="assets/manifest.webmanifest">
+  <!--Tab title-->
+  <title>The Witch Toolkit</title>
+</head>
+
+<body>
+<!-- Top bar: language dropdown on the right. To add a language, copy one <li> and add it to I18N in script.js -->
+<header>
+  <a href="./"><span class="logo">The Witch Toolkit</span></a>
+  <div class="lang">
+    <div class="tools">
+      <button id="btnInfo" aria-label="Info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
+      <button type="button" id="btnLang" aria-label="Language" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></button>
+    </div>
+    <ul id="langMenu" class="menu" hidden>
+      <li><button type="button" data-lang="en" lang="en" aria-current="true">English</button></li>
+      <li><button type="button" data-lang="it" lang="it">Italiano</button></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="stage">
+    <h1 class="brand"><span>The Witch</span> <span>Toolkit</span></h1>
+    <p data-i="tagline" class="tagline">Pocket tools for witches.</p>
+
+    <!-- Sub-projects: copy one <li> to add a new one (and add its key to I18N in script.js) -->
+    <nav aria-label="Projects">
+      <ul class="projects">
+        <li><a class="subbrand" href="tarots/tarots.html" data-i="tarots">· Tarots ·</a></li>
+        <li><a class="subbrand" href="404/" data-i="runes">· Cooming Soon ·</a></li>
+      </ul>
+    </nav>
+  </div>
+</main>
+
+<footer>
+  <a data-i="sourceCode" href="https://github.com/ivndbt/the-witch-toolkit/" target="_blank" rel="noopener">source</a> 
+  <span>·</span>
+  <a id="mailLink" href="#" data-i="contactMe">suggestions</a>
+</footer>
+
+<!--Javascript-->
+<script src="script.js?v=0.1"></script>
+
+</body>
+</html>

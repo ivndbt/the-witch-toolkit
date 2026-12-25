@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!--HTML meta tags-->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"> 
+  <meta name="title" content="Tarots">
+  <meta name="description" content="Draw your cards.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ivndbt.github.io/the-witch-toolkit/tarots">
+  <meta name="theme-color" content="#230855"> <!--browser interface color-->
+  <!--Facebook meta tags (opengraph)-->
+  <meta property="og:title" content="Tarots">
+  <meta property="og:description" content="Draw your cards.">
+  <meta property="og:image" content="https://ivndbt.github.io/the-witch-toolkit/assets/og-image.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ivndbt.github.io/the-witch-toolkit/">
+  <!--Twitter meta tags-->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@ivndbt"> <!--twitter username of the content creator-->
+  <!--Microdata-->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Tarots",
+      "description": "Draw your cards.",
+      "url": "https://ivndbt.github.io/the-witch-toolkit/",
+      "image": "https://ivndbt.github.io/the-witch-toolkit/assets/og-image.png"
+    }
+  </script>
+  <!--Stylesheet-->
+  <link rel="preload" href="../assets/PirataOne.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="preload" href="../assets/IMFellEnglishSC.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css?v=0.1">
+  <!--Favicon-->
+  <link rel="icon" sizes="32x32" href="../assets/favicon.ico">
+  <!--App-->
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="The Witch Toolkit">
+  <link rel="manifest" href="../assets/manifest.webmanifest">
+  <!--Tab title-->
+  <title>Tarots</title>
+</head>
+
+<body>
+<!-- Top bar: title + always-visible info and reset buttons -->
+<header>
+  <a href="../"><span class="logo">The Witch Toolkit</span></a>
+  <h1 data-i="title" class="brand">Tarots</h1>
+  <div class="tools">
+    <button id="btnFs" aria-label="Fullscreen" hidden><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button id="btnInfo" aria-label="Info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
+    <button id="btnReset" aria-label="Reset"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v5h-5"/></svg></button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Setup: language, deck style, spread -->
+  <section id="setup" class="view">
+    <label><span data-i="lang"></span>
+      <select id="selLang">
+        <option value="en">English</option>
+        <option value="it">Italiano</option>
+      </select>
+    </label>
+
+    <label><span data-i="deck"></span>
+      <select id="selDeck">
+        <!--<option value="minimal" data-i="minimal"></option>-->
+        <option value="riderwaite" data-i="riderwaite"></option>
+        <option value="handmade" data-i="handmade"></option>
+      </select>
+    </label>
+
+    <label><span data-i="num"></span>
+      <select id="selNum">
+        <option value="roman" data-i="roman"></option>
+        <option value="arabic" data-i="arabic"></option>
+      </select>
+    </label>
+
+    <label><span data-i="ord"></span>
+      <select id="selOrd">
+        <option value="rw" data-i="rw"></option>
+        <option value="marseille" data-i="marseille"></option>
+      </select>
+    </label>
+    <!-- Spread selector with a schematic of card positions and order -->
+    <div id="spreadRow">
+      <label><span data-i="spread"></span>
+        <select id="selSpread"></select>
+        <input id="customN" type="number" min="1" max="78" value="3" hidden>
+      </label>
+      
+      <div id="diagram"></div>
+    </div>
+
+    <label class="chk">
+      <input type="checkbox" id="chkRev" checked><span id="lblRev"></span>
+    </label>
+
+    <button id="btnShuffle" class="primary" data-i="shuffle"></button>
+  </section>
+
+  <!-- 2. Shuffle: movements here feed the entropy pool -->
+  <section id="shuffle" class="view" hidden>
+    <div id="pad"><canvas id="trail"></canvas><p id="padHint"></p></div>
+  </section>
+
+  <!-- 3. Table: slots for chosen cards + scattered face-down deck -->
+  <section id="table" class="view" hidden>
+    <p id="msg"></p>
+    <div id="slots"></div>
+    <div id="scatter"></div>
+    <div id="bar" hidden>
+      <span id="barText"></span>
+      <button id="bFlip"></button>
+      <button id="bAside"></button>
+      <button id="bNo"></button>
+      <button id="bYes" class="primary"></button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Generic modal used for info and reset confirmation -->
+<dialog id="dlg">
+  <div id="dlgText"></div>
+  <div id="dlgBtns"></div>
+</dialog>
+
+<!--Javascript-->
+<script src="script.js?v=0.1"></script>
+
+</body>
+</html>

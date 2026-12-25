@@ -1,0 +1,579 @@
+@font-face{
+  font-family:"PirataOne";
+  src: local("PirataOne"),
+       url(../assets/PirataOne.woff2) format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display:swap
+}
+@font-face{
+  font-family:"IMFellEnglishSC";
+  src: local("IMFellEnglishSC"),
+       url(../assets/IMFellEnglishSC.woff2) format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display:swap
+}
+
+:root{
+  --font-brand:'PirataOne', serif;
+  --font-body:'IMFellEnglishSC', serif;
+  --bg:#230855;
+  --panel:#1b0740;
+  --text:#eadfcf;
+  --accent:#76FF86;
+  --wand:#c9a27a;        /* wand stick on the shuffle pad */
+  --spark:#f3c969;       /* gold: stars and wand tip */
+  --shadow:rgba(0,0,0,.7);
+  --fs:clamp(16px,calc(12px + 1.1vw),24px);
+  --ratio:1.733;         /* card height / width (360x624 px images) */
+  --card-radius:.055;    /* card corner radius as a fraction of card width */
+}
+
+*{
+  box-sizing:border-box
+}
+
+[hidden]{
+  display:none!important
+}
+
+html,body{
+  height:100%
+}
+
+body{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  height:100dvh;
+  overflow:hidden;
+  background:var(--bg);
+  color:var(--text);
+  font:var(--fs)/1.4 var(--font-body);
+  -webkit-tap-highlight-color:transparent
+}
+
+header{
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.8em 1.2em;
+}
+
+header [data-i="title"] {
+  justify-self: start;
+  display: inline-block;
+  margin: 0;
+}
+
+header [data-i="subtitle"] {
+  justify-self: center;
+  text-align: center;
+}
+
+header .tools {
+  justify-self: end;
+}
+
+/*header .brand {
+  font-family: var(--font-brand);
+  font-size:1em;
+  font-weight:normal;
+  color:var(--accent)
+}*/
+
+header .logo{
+  font-family:var(--font-brand);
+  font-size:1em;
+  font-weight:normal;
+  color:var(--accent);
+}
+
+a:has(.logo) {
+  justify-self: start;
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+}
+
+header h1 {
+  font-family: var(--font-brand);
+  font-size:1em;
+  font-weight:normal;
+  color:var(--text);
+  cursor: pointer;
+}
+
+header h1:hover {
+  color:var(--accent)
+}
+
+
+/*a:has(.brand) {
+  justify-self: start;
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;
+}*/
+
+button,select,input[type=number]{
+  font:inherit;
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid var(--text);
+  padding:.2em .5em;
+  cursor:pointer
+}
+
+button:hover,select:hover{
+  border-color:var(--accent)
+}
+
+button:focus-visible,select:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px
+}
+
+button.primary{
+  background:var(--accent);
+  color:var(--bg);
+  border-color:var(--accent);
+  font-weight:bold
+}
+
+/* Header tools: one joined group with SVG icons centred by the grid */
+.tools{
+  display:flex;
+  gap:1px;
+  overflow:hidden
+}
+
+.tools button{
+  display:grid;
+  place-items:center;
+  width:2.1em;
+  height:1.5em;
+  padding:0;
+  border:0;
+  background:var(--bg)
+}
+
+.tools button:hover{
+  color:var(--accent)
+}
+
+.tools svg{
+  width:1.05em;
+  height:1.05em;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+
+main{
+  flex:1;
+  min-height:0;
+  position:relative;
+  display:flex;
+  flex-direction:column
+}
+
+.view{
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column
+}
+
+/* Setup */
+#setup{
+  max-width:26em;
+  width:100%;
+  margin:0 auto;
+  padding:.75em 1em;
+  justify-content:center;
+  gap:.75em;
+  overflow:auto
+}
+
+#setup label{
+  display:flex;
+  flex-direction:column;
+  gap:.4em
+}
+
+#setup select,#customN{
+  width:100%
+}
+
+#setup label.chk{
+  flex-direction:row;
+  align-items:center;
+  gap:.6em
+}
+
+#btnShuffle{
+  margin-top:.4em;
+  padding:.8em
+}
+
+#spreadRow{
+  display:flex;
+  gap:.75em;
+  align-items:center
+}
+
+#spreadRow label{
+  flex:1
+}
+
+#diagram{
+  width:8em;
+  height:9.4em;
+  flex:none
+}
+
+#diagram svg{
+  width:100%;
+  height:100%
+}
+
+#diagram rect{
+  fill:var(--panel);
+  stroke:var(--accent);
+  stroke-width:.06
+}
+
+#diagram rect.x{
+  fill-opacity:.85
+}
+
+#diagram text{
+  fill:var(--text);
+  text-anchor:middle
+}
+
+/* Shuffle pad */
+#pad{
+  flex:1;
+  position:relative;
+  touch-action:none;
+  cursor:none;
+  background-color: var(--bg);
+  background: repeating-linear-gradient(-45deg, var(--bg) 0px, var(--bg) 5px, transparent 5px, transparent 8px), repeating-linear-gradient(45deg, var(--bg) 0px, var(--bg) 5px, transparent 5px, transparent 8px), linear-gradient(var(--panel),var(--panel));
+  margin:.5em;
+  border:2px dashed var(--text);
+  border-radius:12px;
+  overflow:hidden
+}
+
+#trail{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%
+}
+
+#padHint{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  margin:0;
+  padding:1.2em;
+  text-align:center;
+  pointer-events:none;
+  opacity:.8
+}
+
+#wand{
+  display:none;
+  position:absolute;
+  left:0;
+  top:0;
+  width:4px;
+  height:54px;
+  margin-left:-2px;
+  transform-origin:50% 0;
+  pointer-events:none;
+  border-radius:2px;
+  background:linear-gradient(var(--spark),#6b4a2e 22%,#3a2616);
+  box-shadow:0 0 10px var(--spark)
+}
+
+/* Corner map (picking) and reading layout (final) */
+#slots{
+  flex:none;
+  position:relative;
+  --r:calc(var(--sw)*var(--card-radius))
+}
+
+#table:not(.table-final) #slots{
+  position:absolute;
+  top:6px;
+  left:6px;
+  z-index:20;
+  opacity:.6;
+  pointer-events:none
+}
+
+.table-final #slots{
+  margin:auto;
+  touch-action:none
+}
+
+#msg{
+  position:absolute;
+  top:.2em;
+  right:.6em;
+  z-index:20;
+  margin:0;
+  font-size:.8em;
+  opacity:.85;
+  pointer-events:none
+}
+
+.table-final #msg{
+  left:0;
+  right:0;
+  padding:0 .5em;
+  text-align:center
+}
+
+.slot{
+  position:absolute;
+  width:var(--sw);
+  pointer-events:none
+}
+
+/* Card = .face (size + rotation) > .flip (turns 180deg around the vertical axis) > .b back / .f front */
+.face{
+  position:relative;
+  width:var(--sw);
+  height:var(--sh);
+  border-radius:var(--r);
+  perspective:700px;
+  pointer-events:auto
+}
+
+.flip{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+  transition:transform .6s ease
+}
+
+.slot.up .flip{
+  transform:rotateY(180deg)
+}
+
+.flip i{
+  position:absolute;
+  inset:0;
+  border-radius:var(--r);
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background-size:cover;
+  background-position:center
+}
+
+.flip .f{
+  transform:rotateY(180deg);
+  background-color:var(--text);
+  background-image:var(--img)
+}
+
+.slot:not(.full) .face{
+  border:1px dashed var(--accent);
+  opacity:.7
+}
+
+.slot.full .b{
+  background-color:var(--accent);
+  border:1px solid var(--accent)
+}
+
+.table-final .slot.full .face{
+  box-shadow:0 2px 6px var(--shadow)
+}
+
+.table-final .slot.full .b{
+  border:0;
+  background-color: var(--text);
+  background-image: var(--back),repeating-radial-gradient(circle at 50% 50%,var(--spark) 0,var(--spark) 5px,transparent 5px,transparent 10px);
+}
+
+.table-final .slot.full{
+  cursor:pointer
+}
+
+.name{
+  display:none;
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  padding:.2em .15em;
+  text-align:center;
+  white-space:pre-line;
+  line-height:1.2;
+  font-size:1em;
+  background:var(--shadow);
+  border-radius:0 0 var(--r) var(--r);
+  pointer-events:none
+}
+
+.slot.up.hot .name{
+  display:block
+}
+
+.name .rev{
+  display:block
+}
+
+.slot.cross{
+  z-index:2
+}
+
+.slot.cross .name{
+  left:50%;
+  right:auto;
+  bottom:auto;
+  top:calc(var(--sh)/2);
+  transform:translate(-50%,-50%);
+  width:calc(var(--sw)*1.6);
+  border-radius:4px
+}
+
+.slot.hot{
+  z-index:5
+}
+
+@media (hover:hover){
+  .table-final .slot:hover{
+    z-index:5
+  }
+  .slot.up:hover .name{
+    display:block
+  }
+}
+
+/* Scattered deck */
+#scatter{
+  flex:1;
+  position:relative;
+  z-index:0;
+  overflow:hidden;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  background-color: var(--bg);
+  background: repeating-linear-gradient(-45deg, var(--bg) 0px, var(--bg) 5px, transparent 5px, transparent 8px), repeating-linear-gradient(45deg, var(--bg) 0px, var(--bg) 5px, transparent 5px, transparent 8px), linear-gradient(var(--panel),var(--panel));
+}
+
+.card{
+  position:absolute;
+  width:var(--cw);aspect-ratio:360/624;
+  border-radius:6px;
+  cursor:pointer;
+  background-size:cover;
+  background-position:center;
+  box-shadow:0 1px 4px var(--shadow);
+  background-color: var(--text);
+  background-image: var(--back),repeating-radial-gradient(circle at 50% 50%,var(--spark) 0,var(--spark) 5px,transparent 5px,transparent 10px);
+}
+
+.card.hot,.card.sel{
+  outline:3px solid var(--accent);
+  outline-offset:1px
+}
+
+/* Confirm bar */
+#bar{
+  position:absolute;
+  left:50%;
+  bottom:.6em;
+  transform:translateX(-50%);
+  z-index:999;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:.4em;
+  width:max-content;
+  max-width:calc(100% - 1em);
+  padding:.5em .6em;
+  background:var(--panel);
+  opacity:.95;
+  border:1px solid var(--text);
+}
+
+#bar button{
+  padding:.4em .7em
+}
+
+#barText{
+  width:100%;
+  text-align:center
+}
+
+/* Modal */
+dialog{
+  max-width:30em;
+  width:calc(100% - 2em);
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid var(--text);
+  padding:1em;
+  max-height:calc(100dvh - 2em);
+  overflow:auto
+}
+
+dialog::backdrop{
+  background:rgba(0,0,0,.65)
+}
+
+#dlgBtns{
+  display:flex;
+  justify-content:flex-end;
+  gap:.5em;
+  margin-top:.75em
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{
+    transition:none!important;
+    animation:none!important
+  }
+}
+
+/* Info / confirmation dialogs */
+dialog h2{
+  font-family:var(--font-brand);
+  font-size:1.4em;
+  font-weight:normal;
+  margin:0 0 .3em;
+  color: var(--accent);
+}
+
+dialog h3{
+  font-size:1em;
+  color:var(--accent);
+  margin:.9em 0 .2em
+}
+
+dialog p,dialog ul{
+  margin:.3em 0
+}
+
+dialog ul{
+  padding-left:1.2em
+}
+
+dialog li{
+  margin:.25em 0
+}

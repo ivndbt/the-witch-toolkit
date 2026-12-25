@@ -1,0 +1,235 @@
+@font-face{
+  font-family:"PirataOne";
+  src: local("PirataOne"),
+       url(assets/PirataOne.woff2) format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display:swap
+}
+@font-face{
+  font-family:"IMFellEnglishSC";
+  src: local("IMFellEnglishSC"),
+       url(assets/IMFellEnglishSC.woff2) format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display:swap
+}
+
+:root{
+  --font-brand:'PirataOne', serif;
+  --font-body:'IMFellEnglishSC', serif;
+  --bg:#230855;
+  --panel:#1b0740;
+  --text:#eadfcf;
+  --accent:#76FF86;
+  --fs:clamp(16px,calc(12px + 1.1vw),24px);
+}
+
+*{
+  box-sizing:border-box
+}
+
+[hidden]{
+  display:none!important
+}
+
+html,body{
+  min-height:100%
+}
+
+body{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  min-height:100dvh;
+  background:var(--bg);
+  color:var(--text);
+  font:var(--fs)/1.4 var(--font-body);
+  -webkit-tap-highlight-color:transparent
+}
+
+/* Top bar: language dropdown on the right */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.75em;
+  padding:.8em 1.2em
+}
+
+.logo{
+  font-family:var(--font-brand);
+  font-size:1em;
+  font-weight:normal;
+  color:var(--accent);
+}
+
+a:has(.logo) {
+  text-decoration: none;
+  color: inherit;
+}
+
+.lang{
+  position:relative
+}
+
+/* Icon button, same look as the Tarots header tools */
+.tools{
+  display:flex;
+  overflow:hidden
+}
+
+.tools button{
+  font:inherit;
+  display:grid;
+  place-items:center;
+  width:2.1em;
+  height:1.5em;
+  padding:0;
+  border:0;
+  background:var(--bg);
+  color:var(--text);
+  cursor:pointer
+}
+
+.tools button:hover,
+.tools button[aria-expanded="true"]{
+  color:var(--accent)
+}
+
+.tools svg{
+  width:1.05em;
+  height:1.05em;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+
+/* Dropdown menu */
+.menu{
+  position:absolute;
+  top:calc(100% + .3em);
+  right:0;
+  z-index:10;
+  list-style:none;
+  margin:0;
+  padding:0;
+  min-width:9em;
+  background:var(--panel);
+  border:1px solid var(--text)
+}
+
+.menu button{
+  font:inherit;
+  display:block;
+  width:100%;
+  padding:.3em .8em;
+  border:0;
+  background:none;
+  color:var(--text);
+  text-align:left;
+  cursor:pointer
+}
+
+.menu button:hover,
+.menu button[aria-current="true"]{
+  color:var(--accent)
+}
+
+button:focus-visible,
+a:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px
+}
+
+/* Main: flat background */
+main{
+  flex:1;
+  display:flex
+}
+
+.stage{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1.2em;
+  padding:2em 1em;
+  text-align:center
+}
+
+/* Project title: one line on desktop, two lines on mobile */
+.brand{
+  margin:0;
+  font-family:var(--font-brand);
+  font-size:clamp(3rem,9vw,7rem);
+  font-weight:normal;
+  line-height:1;
+  color:var(--accent);
+  white-space:nowrap
+}
+
+.tagline{
+  margin:0;
+  max-width:28em;
+  font-size:1.1em;
+  opacity:.85
+}
+
+/* Sub-project links */
+.projects{
+  list-style:none;
+  margin:.8em 0 0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:.3em
+}
+
+.subbrand{
+  font-family:var(--font-brand);
+  font-size:clamp(2rem,4.5vw,3rem);
+  font-weight:normal;
+  color:var(--text);
+  text-decoration:none;
+  transition:color .2s ease
+}
+
+.subbrand:hover{
+  color:var(--accent)
+}
+
+/* Credits */
+footer{
+  padding:.4em 1em .9em;
+  text-align:center;
+  font-size:.8em
+}
+
+footer a{
+  color:var(--accent);
+}
+
+footer a:hover{
+  color:var(--accent)
+}
+
+@media (max-width:600px){
+  .brand{
+    font-size:clamp(3.5rem,20vw,5rem);
+    white-space:normal
+  }
+  .brand span{
+    display:block
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{
+    transition:none!important;
+    animation:none!important
+  }
+}
