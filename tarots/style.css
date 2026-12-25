@@ -322,7 +322,10 @@ main{
 
 .table-final #slots{
   margin:auto;
-  touch-action:none
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-touch-callout:none
 }
 
 #msg{
@@ -384,6 +387,10 @@ main{
   transform:rotateY(180deg);
   background-color:var(--text);
   background-image:var(--img)
+}
+
+.flip, .flip i{
+  pointer-events:none
 }
 
 .slot:not(.full) .face{

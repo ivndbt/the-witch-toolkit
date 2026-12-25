@@ -342,7 +342,7 @@ $('bYes').onclick = () => {
 
 /* ---------- Reveal: tap a card to turn it over (tap again to cover it); keep a finger/mouse on it to read its name ---------- */
 const slotsEl = $('slots');
-let pressed = null, shown = null, t0 = 0; // touch: card where the finger went down / card currently showing its name
+let pressed = null, shown = null, t0 = 0, lastTouchUp = 0; // touch: card where the finger went down / card currently showing its name
 function slotAt(e){ const el = document.elementFromPoint(e.clientX, e.clientY), s = el && el.closest && el.closest('.slot.full'); return s && slotsEl.contains(s) ? s : null; }
 function setHot(s){ if (shown === s) return; if (shown) shown.classList.remove('hot'); shown = s; if (s) s.classList.add('hot'); }
 function turn(s){ // CSS does the real 180deg flip around the card's vertical axis (back side -> front side)
@@ -356,13 +356,14 @@ function turn(s){ // CSS does the real 180deg flip around the card's vertical ax
   s.classList.toggle('up', up);
 }
 slotsEl.addEventListener('click', e => { // mouse only; touch is handled below
-  if (e.pointerType && e.pointerType !== 'mouse') return;
+  if (performance.now() - lastTouchUp < 800) return; // right after a touch: already handled by pointerup
   const s = e.target.closest('.slot.full'); if (s && S.phase === 'reveal') turn(s);
 });
 slotsEl.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || S.phase !== 'reveal') return; pressed = slotAt(e); t0 = performance.now(); setHot(pressed); });
 slotsEl.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' && pressed) setHot(slotAt(e)); }); // the name follows the finger and stays while it is over the card
 addEventListener('pointerup', e => {
   if (e.pointerType === 'mouse') return;
+  lastTouchUp = performance.now();
   // short tap = turn over; a long press (reading the name of an open card) does not turn it back
   if (pressed && shown === pressed && (!pressed.classList.contains('up') || performance.now() - t0 < 400)) turn(pressed);
   setHot(null); pressed = null;
