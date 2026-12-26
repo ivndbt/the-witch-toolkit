@@ -2,7 +2,7 @@
 
 *A small collection of digital tools for modern witches.*
 
-> Made with care as a Christmas gift for my wife, Christmas 2026. ♥
+> Made with ♥ as a Christmas gift for my wife, Christmas 2026.
 
 ---
 
@@ -40,7 +40,7 @@ I haven't quite got the feel for "automatic coding" yet. I enjoy building websit
 
 ## Credits
 
-- **Fonts:** Pirata One and IM Fell English SC.
+- **Fonts:** Pirata One & IM Fell English SC.
 - **Deck artwork:**
   - Rider-Waite: [Rider-Waite-Smith tarot deck (Geldard)](<https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(Geldard)>) on Wikimedia Commons.
   - Handmade: designed by me.

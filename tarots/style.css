@@ -583,3 +583,15 @@ dialog ul{
 dialog li{
   margin:.25em 0
 }
+
+dialog a{
+  color:var(--accent)
+}
+
+hr {
+  border: none;
+  height: 1px;
+  width: 100%;
+  margin: 2rem auto;
+  background-color: var(--text);
+}

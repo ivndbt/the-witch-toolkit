@@ -48,6 +48,7 @@
   <a href="./"><span class="logo">The Witch Toolkit</span></a>
   <div class="lang">
     <div class="tools">
+      <button type="button" id="btnInfo" aria-label="Info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg></button>
       <button type="button" id="btnLang" aria-label="Language" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg></button>
     </div>
     <ul id="langMenu" class="menu" hidden>
@@ -66,17 +67,21 @@
     <nav aria-label="Projects">
       <ul class="projects">
         <li><a class="subbrand" href="tarots/tarots.html" data-i="tarots">· Tarots ·</a></li>
-        <li><a class="subbrand" href="404/" data-i="runes">· Cooming Soon ·</a></li>
+        <li><a class="subbrand" href="404/" data-i="runes" data-soon>· Coming Soon ·</a></li>
       </ul>
     </nav>
   </div>
 </main>
 
-<footer>
-  <a data-i="sourceCode" href="https://github.com/ivndbt/the-witch-toolkit/" target="_blank" rel="noopener">source</a> 
-  <span>·</span>
-  <a id="mailLink" href="#" data-i="contactMe">suggestions</a>
+<footer> 
+  <span>· <a id="mailLink" href="#" data-i="contactMe">suggestions</a> ·</span>
 </footer>
+
+<!-- Generic modal: used for the info text and the "coming soon" message -->
+<dialog id="dlg">
+  <div id="dlgText"></div>
+  <div id="dlgBtns"></div>
+</dialog>
 
 <!--Javascript-->
 <script src="script.js?v=0.1"></script>

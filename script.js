@@ -11,7 +11,9 @@ const I18N = {
     madeBy:'Made by',
     forWho:'for his wife',
     contactMe: 'feedbacks',
-    sourceCode: 'source'
+    close: 'Close',
+    infoText: '<h2>The Witch Toolkit</h2><p>Made with \u2665 as a Christmas gift for my wife.<br><a href="https://ivndbt.com/" target="_blank">~ivndbt</a> · Christmas 2026</p><hr><p><a href="https://github.com/ivndbt/the-witch-toolkit/" target="_blank" rel="noopener">Source code</a></p>',
+    soonText: '<h2>More to come</h2><p>More tools will appear on the homepage. If you have any suggestions, use the link at the bottom of the screen.</p>'
   },
   it: {
     tagline:'Strumenti tascabili per streghe.',
@@ -20,7 +22,9 @@ const I18N = {
     madeBy:'Creato da',
     forWho:'per sua moglie',
     contactMe: 'suggerimenti',
-    sourceCode: 'sorgente'
+    close: 'Chiudi',
+    infoText: '<h2>The Witch Toolkit</h2><p>Fatto con \u2665 come regalo di Natale per mia moglie.<br><a href="https://ivndbt.com/" target="_blank">~ivndbt</a> · Natale 2026</p><hr><p><a href="https://github.com/ivndbt/the-witch-toolkit/" target="_blank" rel="noopener">Codice sorgente</a></p>',
+    soonText: '<h2>Altro in arrivo</h2><p>Nuovi strumenti compariranno nella homepage. Se hai dei suggerimenti, usa il link in fondo allo schermo.</p>'
   }
 };
 
@@ -69,6 +73,27 @@ document.addEventListener('keydown', e => {
 });
 
 applyLang();
+
+/* ---------- Dialogs: info (credits) and "coming soon" ---------- */
+const dlg = document.getElementById('dlg');
+
+function openDialog(key){
+  document.getElementById('dlgText').innerHTML = I18N[lang][key];
+  const box = document.getElementById('dlgBtns');
+  box.textContent = '';
+  const b = document.createElement('button');
+  b.textContent = I18N[lang].close;
+  b.onclick = () => dlg.close();
+  box.appendChild(b);
+  dlg.showModal();
+}
+
+document.getElementById('btnInfo').onclick = () => openDialog('infoText');
+
+// Projects that are not built yet open the message instead of going to their page
+document.querySelectorAll('a[data-soon]').forEach(a => {
+  a.onclick = e => { e.preventDefault(); openDialog('soonText'); };
+});
 
 /* Feedback link: the address is assembled here so it is not in plain text in the HTML */
 const mail = ['ivndbt', 'gmail.com'].join('@');
