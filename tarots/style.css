@@ -595,3 +595,8 @@ hr {
   margin: 2rem auto;
   background-color: var(--text);
 }
+
+/* The dialog text takes the initial focus, without drawing a ring around it */
+#dlgText:focus{
+  outline:none
+}
