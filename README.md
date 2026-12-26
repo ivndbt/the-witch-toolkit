@@ -14,6 +14,8 @@ It started as a personal Christmas gift for my wife in 2026, but it is free and 
 
 **Try it:** <https://ivndbt.github.io/the-witch-toolkit/>
 
+**Project backstory:** <https://ivndbt.com/makes/witch-toolkit/witch-toolkit>
+
 ## Tools
 
 ### 🃏 Tarot Draw
